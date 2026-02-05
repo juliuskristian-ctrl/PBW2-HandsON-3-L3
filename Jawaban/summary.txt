@@ -1,0 +1,3 @@
+Kita sebaiknya menggunakan Cookies untuk data kecil yang perlu dikenali oleh server pada setiap permintaan (seperti Session ID login), 
+LocalStorage jika kita ingin menyimpan data dalam jumlah besar yang tidak akan terhapus meski browser ditutup (seperti preferensi Dark Mode), 
+dan SessionStorage untuk data yang hanya boleh ada selama tab browser masih terbuka (seperti data sementara pada formulir pendaftaran) agar langsung bersih ketika tab ditutup.

@@ -1,0 +1,43 @@
+Experimen 1
+- Cookies: [masih ada / hilang] masih ada
+- LocalStorage: [masih ada / hilang] masih ada
+- SessionStorage: [masih ada / hilang] hilang
+
+Experimen 2
+1. Klik "Increment" 5 kali pada Tab Counter
+2. Buka halaman ini di **tab baru** (copy URL, paste di tab baru)
+3. Catat: Berapa nilai counter di tab baru? 0
+4. Increment di tab baru 3 kali
+5. Kembali ke tab lama
+6. Catat: Berapa nilai counter di tab lama? 5
+
+SessionStorage adalah tab-isolated (tab-shared / tab-isolated)
+
+Experimen 3
+1. Buka DevTools > Application > Storage
+2. Lihat quota yang tersedia untuk:
+    - Cookies: 16 KB
+    - LocalStorage: tidak diberi tahu
+    - SessionStorage: tidak diberi tahu
+
+Experimen 4
+    1. Skenario 1: User Theme Preference
+    User memilih dark mode. Preferensi harus persist.
+        Jawaban : LocalStorage
+        Alasan  : LocalStorage cocok untuk preferensi yang harus persist dan tidak perlu dikirim ke server.
+    
+    2. Skenario 2: Multi-step Form (Wizard)                  
+    Data form yang hilang jika user tutup tab.
+        Jawaban : SessionStorage
+        Alasan  : SessionStorage perfect untuk data form sementara yang harus hilang saat tab ditutup.
+
+    3. Skenario 3: Session Authentication Token
+    Token yang harus dikirim ke server dan dilindungi dari XSS.
+        Jawaban : Cookies (HttpOnly)
+        Alasan  : Cookies dengan HttpOnly adalah satu-satunya yang bisa melindungi token dari XSS dan dikirim ke server.
+
+    4. Skenario 4: Shopping Cart (tanpa login)
+    Cart yang persist meski browser ditutup, tidak perlu ke server.
+        Jawaban : LocalStorage
+        Alasan  : LocalStorage cocok untuk shopping cart yang persist tanpa perlu ke server.
+
